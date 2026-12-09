@@ -1,4 +1,6 @@
-const API_BASE = import.meta.env.VITE_API_URL || '/api';
+// VITE_API_BASE_URL is used by Railway's separate frontend service.
+// VITE_API_URL and the local /api fallback preserve local development support.
+const API_BASE = import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || '/api';
 
 export async function api(path, options = {}) {
   const response = await fetch(`${API_BASE}${path}`, {
