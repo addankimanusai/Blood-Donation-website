@@ -11,6 +11,10 @@ export const db = mysql.createPool({
   connectionLimit: 10,
   namedPlaceholders: true,
   multipleStatements: true,
+  // Railway's MySQL service authenticates with caching_sha2_password. The
+  // application connects only through Railway's private service network, so
+  // mysql2 may retrieve the server's public key for this authentication flow.
+  allowPublicKeyRetrieval: true,
   timezone: 'Z'
 });
 
