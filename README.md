@@ -36,17 +36,34 @@ There is no PHP runtime in this project.
 
 The React client runs on port 5173 and the Express API on port 4000 during development.
 
-## Production deployment
+## Production deployment: Railway
 
-The old InfinityFree PHP hosting account cannot run Node.js/Express. Deploy this version to a Node-compatible service such as Render, Railway, Fly.io, or a VPS, then configure the service environment variables from `server/.env.example`.
+The old InfinityFree PHP hosting account cannot run Node.js/Express. Railway is the recommended deployment path because it can host both the Express application and MySQL database inside one project.
 
-Build the client before production deployment:
+1. Create a Railway project and choose **Deploy from GitHub Repo**.
+2. Select this repository and the `main` branch.
+3. Under the service settings, use:
+   - Build command: `npm run build`
+   - Start command: `npm start`
+   - Healthcheck path: `/api/health`
+4. Add a **MySQL** database service in the same Railway project.
+5. Add these environment variables to the application service. Use Railway reference variables from the MySQL service for the database values:
 
-```bash
-npm run build
-```
+   ```text
+   NODE_ENV=production
+   DATABASE_HOST=${{MySQL.MYSQLHOST}}
+   DATABASE_PORT=${{MySQL.MYSQLPORT}}
+   DATABASE_NAME=${{MySQL.MYSQLDATABASE}}
+   DATABASE_USER=${{MySQL.MYSQLUSER}}
+   DATABASE_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+   JWT_SECRET=use-a-long-random-secret
+   COOKIE_SECURE=true
+   ```
 
-For a single-service deployment, configure Express or the host to serve `client/dist`; otherwise deploy the React client and Express API separately and set `VITE_API_URL` and `CLIENT_URL` to the live URLs.
+6. Generate a public domain for the application service and set `CLIENT_URL` to that exact HTTPS URL.
+7. Deploy. The server automatically initializes the schema on first start.
+
+Every future push to `main` can automatically redeploy the Railway service once it is connected to GitHub.
 
 ## Security note
 

@@ -10,6 +10,7 @@ export const db = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   namedPlaceholders: true,
+  multipleStatements: true,
   timezone: 'Z'
 });
 

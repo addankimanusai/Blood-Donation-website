@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
+    "db:migrate": "node -e \"import('./src/database/migrate.js').then(({migrateDatabase}) => migrateDatabase())\"",
     "test": "node --test"
   },
   "dependencies": {
