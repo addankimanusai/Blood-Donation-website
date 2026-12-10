@@ -69,7 +69,7 @@ Every future push to `main` can automatically redeploy the Railway service once 
 
 ## Demo donor
 
-The database initialization adds three clearly labelled sample donor profiles for demonstration. One has a login account:
+The database initialization adds 16 clearly labelled sample donor profiles for demonstration: at least two active donors for every blood group, including donors in Guntur, Hyderabad, and Tirupati. One has a login account:
 
 ```text
 Email: demo.donor@bloodbond.test
