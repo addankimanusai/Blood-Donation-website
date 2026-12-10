@@ -80,7 +80,7 @@ Do not reuse this demonstration password for a real account.
 
 ## Indian location selector
 
-The donor profile and donor search use a local India-only location dataset: all 36 States and Union Territories plus 5,050 urban local bodies/cities. It is derived from the Government of India Local Government Directory dataset and included locally so the selector does not depend on a third-party service at runtime. Source: [indian-cities-data](https://github.com/kalyangupta12/indian-cities-data) (MIT license).
+The donor profile and donor search use a local India-only location dataset: all 36 States and Union Territories plus a curated list of major metros, State/UT capitals, and important regional cities. It is included locally so the selector does not depend on a third-party service at runtime.
 
 ## Security note
 

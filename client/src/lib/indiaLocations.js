@@ -1,16 +1,5 @@
 let locationsPromise;
 
-const cityAliases = {
-  'Greater Chennai Corporation': 'Chennai'
-};
-
-function displayCityName(name) {
-  return cityAliases[name] || name
-    .replace(/ Municipal Corporation$/i, '')
-    .replace(/ Municipal Co-Operation$/i, '')
-    .replace(/ Town Council$/i, '');
-}
-
 export function loadIndiaLocations() {
   if (!locationsPromise) {
     locationsPromise = Promise.all([
@@ -25,6 +14,6 @@ export function loadIndiaLocations() {
 }
 
 export function citiesForState(cities, stateCode) {
-  return [...new Set(cities.filter((city) => city.stateCode === stateCode).map((city) => displayCityName(city.name)))]
+  return [...new Set(cities.filter((city) => city.stateCode === stateCode).map((city) => city.name))]
     .sort((first, second) => first.localeCompare(second));
 }
