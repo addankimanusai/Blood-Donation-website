@@ -78,6 +78,10 @@ Password: DonorDemo!2026
 
 Do not reuse this demonstration password for a real account.
 
+## Indian location selector
+
+The donor profile and donor search use a local India-only location dataset: all 36 States and Union Territories plus 5,050 urban local bodies/cities. It is derived from the Government of India Local Government Directory dataset and included locally so the selector does not depend on a third-party service at runtime. Source: [indian-cities-data](https://github.com/kalyangupta12/indian-cities-data) (MIT license).
+
 ## Security note
 
 This is a portfolio/demo project. Do not use it with real donor or patient data until consent, privacy policy, auditing, secure operational processes, and clinical approval are in place. Never commit `.env` files or live database credentials. The site uses secure password rules, JWT issuer/audience validation, HTTP-only `SameSite=Lax` cookies, a custom browser-request header on write actions, account locking after repeated failures, server-side validation, and role checks. It is still not a substitute for a professionally reviewed production security and privacy program.
