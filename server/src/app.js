@@ -45,7 +45,13 @@ app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, max: 10, standardHead
 app.use('/api/appointments', rateLimit({ windowMs: 15 * 60 * 1000, max: 80, standardHeaders: true, legacyHeaders: false }));
 app.use('/api', requireTrustedRequest);
 
-app.get('/api/health', (_req, res) => res.json({ success: true, data: { status: 'ok' } }));
+app.get('/api/health', (_req, res) => res.json({
+  success: true,
+  data: {
+    status: 'ok',
+    version: process.env.RAILWAY_GIT_COMMIT_SHA?.slice(0, 7) || 'local'
+  }
+}));
 app.use('/api/auth', authRouter);
 app.use('/api/donors', donorRouter);
 app.use('/api/appointments', appointmentRouter);
