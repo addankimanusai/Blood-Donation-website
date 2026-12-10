@@ -7,7 +7,7 @@ Blood Bond is a modern blood-donation management platform. It helps people find 
 - **Client:** React, Vite, modern CSS
 - **Server:** Node.js and Express
 - **Database:** MySQL / MariaDB
-- **Security:** bcrypt password hashing, HTTP-only session cookies, role-based authorization, Helmet, rate limiting, and request validation
+- **Security:** bcrypt password hashing, signed JWT session cookies, role-based authorization, Helmet headers, rate limiting, validated requests, and account-lock protection
 
 There is no PHP runtime in this project.
 
@@ -57,6 +57,8 @@ The old InfinityFree PHP hosting account cannot run Node.js/Express. Railway is 
    DATABASE_USER=${{MySQL.MYSQLUSER}}
    DATABASE_PASSWORD=${{MySQL.MYSQLPASSWORD}}
    JWT_SECRET=use-a-long-random-secret
+   JWT_ISSUER=blood-bond
+   JWT_AUDIENCE=blood-bond-web
    COOKIE_SECURE=true
    ```
 
@@ -65,6 +67,17 @@ The old InfinityFree PHP hosting account cannot run Node.js/Express. Railway is 
 
 Every future push to `main` can automatically redeploy the Railway service once it is connected to GitHub.
 
+## Demo donor
+
+The database initialization adds three clearly labelled sample donor profiles for demonstration. One has a login account:
+
+```text
+Email: demo.donor@bloodbond.test
+Password: DonorDemo!2026
+```
+
+Do not reuse this demonstration password for a real account.
+
 ## Security note
 
-This is a portfolio/demo project. Do not use it with real donor or patient data until consent, privacy policy, auditing, secure operational processes, and clinical approval are in place. Never commit `.env` files or live database credentials.
+This is a portfolio/demo project. Do not use it with real donor or patient data until consent, privacy policy, auditing, secure operational processes, and clinical approval are in place. Never commit `.env` files or live database credentials. The site uses secure password rules, JWT issuer/audience validation, HTTP-only `SameSite=Lax` cookies, a custom browser-request header on write actions, account locking after repeated failures, server-side validation, and role checks. It is still not a substitute for a professionally reviewed production security and privacy program.

@@ -10,7 +10,11 @@ export async function requireAuth(req, _res, next) {
     const token = req.cookies[SESSION_COOKIE] || bearer;
     if (!token) throw new AppError('Please sign in to continue.', 401);
 
-    const payload = jwt.verify(token, env.jwtSecret);
+    const payload = jwt.verify(token, env.jwtSecret, {
+      algorithms: ['HS256'],
+      audience: env.jwtAudience,
+      issuer: env.jwtIssuer
+    });
     const users = await query(
       'SELECT id, donor_id, email, role, is_active FROM users WHERE id = :id LIMIT 1',
       { id: payload.sub }

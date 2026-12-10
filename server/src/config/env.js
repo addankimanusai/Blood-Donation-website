@@ -14,6 +14,8 @@ export const env = {
     password: process.env.DATABASE_PASSWORD || ''
   },
   jwtSecret: process.env.JWT_SECRET,
+  jwtIssuer: process.env.JWT_ISSUER || 'blood-bond',
+  jwtAudience: process.env.JWT_AUDIENCE || 'blood-bond-web',
   cookieSecure: process.env.COOKIE_SECURE === 'true'
 };
 

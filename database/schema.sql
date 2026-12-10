@@ -35,10 +35,13 @@ CREATE TABLE IF NOT EXISTS users (
     password_hash VARCHAR(255) NOT NULL,
     role ENUM('donor', 'admin') DEFAULT 'donor',
     is_active BOOLEAN DEFAULT TRUE,
+    failed_login_attempts INT NOT NULL DEFAULT 0,
+    locked_until DATETIME NULL,
     last_login DATETIME NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     UNIQUE KEY unique_email (email),
+    KEY idx_users_locked_until (locked_until),
     CONSTRAINT fk_users_donor
       FOREIGN KEY (donor_id) REFERENCES donors(id)
       ON DELETE SET NULL

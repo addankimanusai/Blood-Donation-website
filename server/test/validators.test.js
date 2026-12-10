@@ -3,8 +3,11 @@ import assert from 'node:assert/strict';
 import { appointmentSchema, donorSchema, registerSchema } from '../src/validators/schemas.js';
 
 test('registration requires matching secure passwords', () => {
-  assert.equal(registerSchema.safeParse({ email: 'donor@example.com', password: 'SafePass123', confirmPassword: 'SafePass123' }).success, true);
-  assert.equal(registerSchema.safeParse({ email: 'donor@example.com', password: 'SafePass123', confirmPassword: 'different' }).success, false);
+  const valid = { email: 'donor@example.com', password: 'SafePass123!', confirmPassword: 'SafePass123!' };
+  assert.equal(registerSchema.safeParse(valid).success, true);
+  assert.equal(registerSchema.safeParse({ ...valid, password: 'SafePass123', confirmPassword: 'SafePass123' }).success, false);
+  assert.equal(registerSchema.safeParse({ ...valid, confirmPassword: 'different' }).success, false);
+  assert.equal(registerSchema.safeParse({ ...valid, extra: 'not allowed' }).success, false);
 });
 
 test('donor profile rejects ineligible ages and invalid groups', () => {

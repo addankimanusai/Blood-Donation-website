@@ -2,7 +2,7 @@ import { query } from '../config/database.js';
 import { AppError } from '../utils/AppError.js';
 
 export async function searchDonors(req, res) {
-  const { bloodGroup = '', state = '', city = '' } = req.query;
+  const { bloodGroup = '', state = '', city = '' } = req.validatedQuery;
   const clauses = ['is_active = TRUE'];
   const params = {};
   if (bloodGroup) { clauses.push('blood_group = :bloodGroup'); params.bloodGroup = bloodGroup; }
@@ -50,8 +50,8 @@ export async function listDonors(req, res) {
 }
 
 export async function setDonorAvailability(req, res) {
-  const active = Boolean(req.body.isActive);
-  const result = await query('UPDATE donors SET is_active = :active WHERE id = :id', { id: req.params.id, active });
+  const active = req.body.isActive;
+  const result = await query('UPDATE donors SET is_active = :active WHERE id = :id', { id: req.validatedParams.id, active });
   if (!result.affectedRows) throw new AppError('Donor not found.', 404);
   res.json({ success: true, message: 'Donor availability updated.' });
 }
